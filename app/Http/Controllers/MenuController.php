@@ -16,7 +16,7 @@ class MenuController extends Controller
 
         $menu = Cache::remember($cacheKey, 3600, function () {
             // 1. Get only Pet Types that are marked to show in navbar
-            $petTypes = PetType::select('id', 'name', 'slug')
+            $petTypes = PetType::select('id', 'name', 'slug', 'image_path')
                 ->where('show_in_navbar', true)
                 ->get();
 
@@ -64,7 +64,8 @@ class MenuController extends Controller
                     'id' => $pet->id,
                     'name' => $pet->name,
                     'slug' => $pet->slug,
-                    'categories' => $categoriesData, // Khali ho sakta hai
+                    'categories' => $categoriesData,
+                    'image_path' => $pet->image_path,
                 ];
             }
 
